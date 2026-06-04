@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: clinica
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/clinica_db}
+    username: ${SPRING_DATASOURCE_USERNAME:clinica_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:clinica_pass}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:clinica_user}
+    password: ${SPRING_RABBITMQ_PASSWORD:clinica_pass}
+    listener:
+      simple:
+        acknowledge-mode: manual
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  model: gpt-4o-mini
+  base-url: https://api.openai.com/v1
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.haistech.clinica: DEBUG
+    org.springframework.amqp: INFO

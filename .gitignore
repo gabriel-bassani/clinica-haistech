@@ -1,0 +1,28 @@
+# Env
+.env
+*.env.local
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+.mvn/
+!.mvn/wrapper/maven-wrapper.properties
+
+# Node
+node_modules/
+dist/
+.vite/
+*.local
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+
+# Docker volumes
+postgres_data/
