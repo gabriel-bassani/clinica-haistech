@@ -4,6 +4,10 @@
 
 Aplicação web fullstack para acompanhamento clínico de pacientes, com comunicação assíncrona via RabbitMQ, notificações em tempo real via WebSocket e resumo clínico gerado por IA (OpenAI GPT).
 
+Se o desejo for somente visualizar a aplicação funcionando, aqui está o link: https://clinica-haistech.vercel.app/
+
+
+OBS: Foi implementada a integração com OpenAI, mas a versão online está sem tokens associados à chave da API.
 ---
 
 ## Sumário
@@ -355,13 +359,12 @@ cd backend
 4. Configure as variáveis de ambiente no serviço do backend:
 
 ```env
-SPRING_DATASOURCE_URL=${{Postgres.DATABASE_URL}}
+SPRING_DATASOURCE_URL=jdbc:postgresql://${{Postgres.PGHOST}}:${{Postgres.PGPORT}}/${{Postgres.PGDATABASE}}
 SPRING_DATASOURCE_USERNAME=${{Postgres.PGUSER}}
 SPRING_DATASOURCE_PASSWORD=${{Postgres.PGPASSWORD}}
-SPRING_RABBITMQ_HOST=${{RabbitMQ.RABBITMQ_HOST}}
-SPRING_RABBITMQ_PORT=${{RabbitMQ.RABBITMQ_PORT}}
-SPRING_RABBITMQ_USERNAME=${{RabbitMQ.RABBITMQ_USER}}
-SPRING_RABBITMQ_PASSWORD=${{RabbitMQ.RABBITMQ_PASSWORD}}
+SPRING_RABBITMQ_ADDRESSES=${{RabbitMQ.RABBITMQ_PRIVATE_URL}}
+SPRING_JPA_HIBERNATE_DDL_AUTO=update
+SPRING_PROFILES_ACTIVE=prod
 OPENAI_API_KEY=sk-...
 CORS_ALLOWED_ORIGINS=https://seu-app.vercel.app
 ```
@@ -376,7 +379,7 @@ CORS_ALLOWED_ORIGINS=https://seu-app.vercel.app
 
 ```env
 VITE_API_URL=https://seu-backend.railway.app
-VITE_WS_URL=wss://seu-backend.railway.app/ws
+VITE_WS_URL=https://seu-backend.up.railway.app/ws
 ```
 
 4. O Vercel detecta o Vite automaticamente e faz o build.
